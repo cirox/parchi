@@ -1,0 +1,158 @@
+:root {
+    --primario: #08522E;
+    --secondario:#FCC603;
+    --sfondo: #F4FAF7;
+    --sfondo-2: #D8EEE3;
+    --testo: #010E08;
+
+    --font-base: "Rowan", serif;
+    --font-titoli: 'General Sans', sans-serif;
+
+    --space-xs:8px;
+    --space-sm: 16px;
+    --space-md: 32px;
+    --space-lg: 64px;
+    --space-xl: 128px;
+}
+
+
+html {
+		box-sizing: border-box; /* il comportamento di default è content-box, con border-box, larghezza e altezza includono anche il padding e i bordi, rendendo più intutivo il calcolo delle dimensioni */
+}
+
+body {
+    margin: 0;
+    font-family:var(--font-base);
+    background-color: var(--sfondo);
+}
+
+h1, h2, h3, h4, h5, h6, p, ul, ol {
+    margin: 0;
+    padding: 0;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-titoli);
+}
+
+header {
+    background-color: var(--primario);
+    font-family: var(--font-titoli);
+    letter-spacing: 2px;
+    position: fixed;
+    z-index: 2;
+    width: 100%;
+}
+
+header div {
+    display: flex;
+    color: #fff;
+    justify-content: space-between;
+    text-transform: uppercase;
+    padding: var(--space-md);
+}
+
+header p {
+    font-weight: bold;
+}
+
+nav ul {
+    display: flex;
+    gap:var(--space-md);
+    list-style-type: none;
+}
+
+nav ul a {
+    color: #fff;
+    text-decoration: none;
+}
+
+nav ul a:hover {
+    color: var(--secondario);
+    text-decoration: underline;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+.contenitore {
+	max-width: 1100px; /* o quello che volete */
+	margin: 0 auto; /* per centrare quel contenitore nella pagina */
+}
+
+.hero {
+    position: relative;
+    padding-top: 86px;
+}
+
+.hero .hero_text {
+    position: absolute;
+    left:50%;
+    top: 50%;
+    transform: translate(-50%);
+    color: #fff;
+    z-index: 1;
+}
+
+.hero .hero_img img {
+    height: 400px;
+    width: 100%;
+    object-fit: cover;
+    object-position: top;
+}
+
+.hero::after {
+    content: "";
+    background-color:rgba(1,14,8,0.5);
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top:0;
+    left: 0;
+}
+
+.card {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap:var(--space-md);
+    padding: var(--space-xl) var(--space-md);
+}
+
+.card_img {
+    position: relative;
+}
+
+.card_text {
+    background-color: #fff;
+    padding: var(--space-sm);
+}
+
+.card_text h2 {
+    font-size: 18px;
+    font-weight: normal;
+}
+
+.categoria {
+    background-color: var(--secondario);
+    padding: var(--space-xs);
+    font-size: 11px;
+    font-family: var(--font-titoli);
+    text-transform: uppercase;
+    position: absolute;
+    left:0;
+    bottom: 0;
+}
+
+
+
+@media (max-width:600px) /* o la misura che volete */  {
+
+    header div {
+        flex-direction: column;
+    }
+    .card {
+        grid-template-columns: 1fr;
+    }
+}
